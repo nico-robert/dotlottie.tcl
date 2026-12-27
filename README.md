@@ -84,7 +84,7 @@ set bytes [$player data]
 | Color space | Use |
 |---|---|
 | `ABGR8888S` (default) | RGBA, straight alpha (Tk) |
-| `ABGR8888` | RGBA, premultiplied alpha (pix) |
+| `ABGR8888` | RGBA, premultiplied alpha |
 | `ARGB8888S`, `ARGB8888` | BGRA variants |
 
 ## Examples
@@ -103,3 +103,7 @@ See the **[examples](/examples)** folder for all demos.
 > [!NOTE]
 > The animations in `examples/assets` come from
 > dotlottie-rs, see [their license](examples/assets/LICENSE).
+
+## Changes
+*  **27-Dec-2026** : 0.1
+    - Initial release.
