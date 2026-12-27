@@ -28,9 +28,9 @@ Download the one for your platform and copy it to the root of this repository:
 > | `platform::generic` | File |
 > |---------------------|------|
 > | win32-x86_64  | `./win32-x86_64/lib/dotlottie_player.dll` |
-> | linux-x86_64  | `./linux-x86_64/lib/libdotlottie_player.so` |
-> | macos(x)-x86_64 | `./macos(x)-x86_64/lib/libdotlottie_player.dylib` |
-> | macos(x)-arm    | `./macos(x)-arm/lib/libdotlottie_player.dylib` |
+> | linux-x86_64  | `./linux-x86_64/lib/libdotlottie_rs.so` |
+> | macos(x)-x86_64 | `./macos(x)-x86_64/lib/libdotlottie_rs.dylib` |
+> | macos(x)-arm    | `./macos(x)-arm/lib/libdotlottie_rs.dylib` |
 
 The library can also be stored anywhere else: set the `DOTLOTTIE_LIB`
 environment variable to its **full path**, in your shell or in your script
