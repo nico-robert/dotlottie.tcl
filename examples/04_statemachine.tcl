@@ -10,6 +10,10 @@ set photo  [image create photo]
 set player [dotlottie::TkPlayer new $photo 400 400]
 $player load [file join $example::assets sm_exploding_pigeon.lottie]
 $player smLoad "Exploding Pigeon"
+set machine [huddle::json2huddle [$player smDefinition "Exploding Pigeon"]]
+huddle set machine states 1 speed [huddle number 0.5]
+$player smLoadData [huddle jsondump $machine {} {}]
+$player smStart
 $player smStart
 
 example::canvas .anim $photo
