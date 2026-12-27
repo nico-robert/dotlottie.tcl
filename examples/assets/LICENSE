@@ -1,10 +1,27 @@
-The animation files of this directory come from the dotlottie-rs repository:
+The animation and state machine files of this directory come from the
+dotlottie-rs repository:
 https://github.com/LottieFiles/dotlottie-rs (directory dotlottie-rs/assets)
 
   bouncy_ball.json
   emojis.lottie
   themed.lottie
   sm_exploding_pigeon.lottie
+  text.json
+  toggle.json
+  star_rating.lottie
+  smiley-slider.lottie
+  traffic_lights.lottie
+
+Modified copy:
+
+  themed_transparent.lottie  (themed.lottie without its white background layer)
+
+State machines, renamed with the "sm_" prefix:
+
+  sm_rating.json          (statemachines/rating.json)
+  sm_smileys.json         (statemachines/smileys.json)
+  sm_toggle.json          (statemachines/toggle.json)
+  sm_traffic_lights.json  (statemachines/traffic_lights.json)
 
 That repository is distributed under the license below.
 
