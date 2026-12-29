@@ -9,9 +9,9 @@ proc dotlottie::onError {info} {
     # info - Dictionary
     #
     # Returns: Nothing. Raises a Tcl error with errorCode {DOTLOTTIE name}.
-    set result [dict get $info Result]
-    set name [cffi::enum name ::dotlottie::Result $result $result]
-    set command [namespace tail [dict get $info Command]]
+    set result  [dict get $info Result]
+    set name    [cffi::enum name ::dotlottie::Result $result $result]
+    set command [dict get $info Command]
 
     return -code error -errorcode [list DOTLOTTIE $name] \
            "dotlottie(error): $name ($command)"
@@ -25,10 +25,11 @@ proc dotlottie::getString {function args} {
     # args     - Arguments placed before the buffer arguments
     #
     # Returns: The string returned by the function.
-    $function {*}$args NULL 0 size
-    set buffer [cffi::memory allocate $size]
+    $function {*}$args NULL 0 size_out
+    set buffer [cffi::memory allocate $size_out]
+
     try {
-        $function {*}$args $buffer $size size
+        $function {*}$args $buffer $size_out size
         return [cffi::memory tostring $buffer utf-8]
     } finally {
         cffi::memory free $buffer
@@ -59,10 +60,14 @@ proc dotlottie::replaceText {json text} {
     # Returns: The new JSON value.
     set document [huddle::json2huddle $json]
     set count [huddle llength [huddle get $document k]]
+
     for {set i 0} {$i < $count} {incr i} {
         huddle set document k $i s t [huddle string "@TEXT@"]
     }
     set value [huddle jsondump [huddle string $text] {} {}]
 
-    return [string map [list {"@TEXT@"} $value] [huddle jsondump $document {} {}]]
+    return [string map \
+        [list {"@TEXT@"} $value] \
+        [huddle jsondump $document {} {}] \
+    ]
 }

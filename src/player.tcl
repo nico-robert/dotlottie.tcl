@@ -102,14 +102,15 @@ oo::class create dotlottie::Player {
         #
         # Returns: Nothing.
         if {
-            ($_buffer ne "") && 
-            ($width == $_width) && 
-            ($height == $_height)
+            $_buffer ne "" && 
+            $width == $_width && 
+            $height == $_height
         } {
             return {}
         }
-        set size [expr {$width * $height * 4}]
+        set size   [expr {$width * $height * 4}]
         set buffer [cffi::memory allocate $size]
+
         cffi::memory fill $buffer 0 $size
         dotlottie::set_sw_target $_player \
         $buffer $width $width $height $_colorSpace
