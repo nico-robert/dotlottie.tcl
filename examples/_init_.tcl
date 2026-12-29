@@ -4,7 +4,7 @@ namespace eval example {
 }
 
 proc example::canvas {path photo} {
-    label $path -image $photo -background white \
+    label $path -image $photo -anchor nw \
     -borderwidth 0 -padx 0 -pady 0 -highlightthickness 0
 }
 
