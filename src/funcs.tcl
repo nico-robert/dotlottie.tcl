@@ -2,6 +2,30 @@
 # Distributed under MIT license. Please see LICENSE for details.
 
 # Global
+DL functions {
+    {dotlottie_version ::dotlottie::dlVersion} DLRESULT {
+        major {uint out} minor {uint out} patch {uint out} version {STR out}
+    }
+} -ignoremissing
+
+if {[info commands "::dotlottie::dlVersion"] ne ""} {
+    ::dotlottie::dlVersion major minor patch _version
+    if {[package vcompare $_version $::dotlottie::dlMinVersion] < 0} {
+        error "dotlottie version '$_version' is\
+               unsupported. Need '$::dotlottie::dlMinVersion' or later."
+    }
+
+    set versions $::dotlottie::supportedDlVersions
+
+    if {$_version ni $versions} {
+        if {[package vcompare $_version [lindex $versions end]] == 1} {
+            puts stderr "The dotlottie version '$_version' is higher than\
+            those listed ([join $versions ", "]) as supported, some features\
+            may not work or may be unstable."
+        }
+    }
+}
+
 DL function {dotlottie_set_threads ::dotlottie::set_threads} DLRESULT {threads uint}
 DL function {dotlottie_load_font ::dotlottie::load_font} DLRESULT {name STR data binary size SIZE_T}
 DL function {dotlottie_unload_font ::dotlottie::unload_font} DLRESULT {name STR}
