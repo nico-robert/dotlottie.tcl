@@ -20,7 +20,7 @@ proc dotlottie::rgba2png {bytes width height} {
     set png [binary format H* 89504e470d0a1a0a]
     foreach {type data} [list \
         IHDR [binary format IIccccc $width $height 8 6 0 0 0] \
-        IDAT [zlib compress $raw 1] \
+        IDAT [zlib compress $raw 0] \
         IEND ""] {
         append png [binary format I [string length $data]] $type $data \
             [binary format I [zlib crc32 $type$data]]
