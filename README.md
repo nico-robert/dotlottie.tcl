@@ -18,19 +18,19 @@ A binding for the C API of
 
 ## Library
 
-Prebuilt libraries are available on the [Releases](https://github.com/LottieFiles/dotlottie-rs/releases) page.
+Prebuilt libraries are available on the [dotlottie-rs releases](https://github.com/LottieFiles/dotlottie-rs/releases) page.
 Download the one for your platform and copy it to the root of this repository:
 
 > [!NOTE]
 > The library must be in the folder named after your platform, as returned
 > by `[platform::generic]`, at the root of this repository:
->
-> | `platform::generic` | File |
-> |---------------------|------|
-> | win32-x86_64  | `./win32-x86_64/lib/dotlottie_player.dll` |
-> | linux-x86_64  | `./linux-x86_64/lib/libdotlottie_rs.so` |
-> | macos(x)-x86_64 | `./macos(x)-x86_64/lib/libdotlottie_rs.dylib` |
-> | macos(x)-arm    | `./macos(x)-arm/lib/libdotlottie_rs.dylib` |
+
+| `platform::generic` | File |
+|---------------------|------|
+| win32-x86_64  | `./win32-x86_64/lib/dotlottie_player.dll` |
+| linux-x86_64  | `./linux-x86_64/lib/libdotlottie_rs.so` |
+| macos(x)-x86_64 | `./macos(x)-x86_64/lib/libdotlottie_rs.dylib` |
+| macos(x)-arm    | `./macos(x)-arm/lib/libdotlottie_rs.dylib` |
 
 The library can also be stored anywhere else: set the `DOTLOTTIE_LIB`
 environment variable to its **full path**, in your shell or in your script
@@ -48,7 +48,6 @@ make windows-x86_64      # Windows, after "make windows-setup"
 ## Quick Start
 
 ```tcl
-
 proc loop {player last} {
     # Advances the animation by the elapsed time, every 16 ms.
     #
@@ -72,7 +71,7 @@ pack [label .anim -image $photo]
 loop $player [clock microseconds]
 ```
 
-Without **Tk**, `dotlottie::Player` gives the raw pixels:
+Without Tk, `dotlottie::Player` gives the raw pixels:
 
 ```tcl
 set player [dotlottie::Player new 300 300 ABGR8888]
@@ -98,12 +97,12 @@ See the **[examples](/examples)** folder for all demos.
 
 ## License
 
-[MIT](LICENSE).
-
-> [!NOTE]
-> The animations in `examples/assets` come from
-> dotlottie-rs, see [their license](examples/assets/LICENSE).
+[MIT](LICENSE). The animations in examples/assets come from dotlottie-rs, see [their license](examples/assets/LICENSE).
 
 ## Changes
 *  **27-Dec-2026** : 0.1
-    - Initial release.
+   - Initial release.
+*  **29-Dec-2026** : 0.2
+   - Bump dotlottie-rs version to `0.1.64`
+   - Optimize dotlottie::rgba2png proc 
+   - Adds API documentation.
